@@ -54,6 +54,7 @@ def test_active_free_game() -> None:
     assert mark.is_free is True
     assert mark.start_date == datetime(2026, 11, 19, 16, 0, tzinfo=UTC)
     assert mark.end_date == datetime(2026, 11, 26, 16, 0, tzinfo=UTC)
+    assert mark.end_date_exact is True
     assert (mark.original_price_minor, mark.current_price_minor) == (16599900, 0)
     assert (mark.currency, mark.region, mark.discount_percent) == ("IDR", "ID", 100)
     # productSlug is null for this game; the real slug comes from offerMappings.

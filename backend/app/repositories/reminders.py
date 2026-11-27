@@ -35,6 +35,20 @@ class ReminderRepository:
         self.session.flush()
         return reminder, True
 
+    def list_for_promotion(self, user_id: int, promotion_id: int) -> list[GiveawayReminder]:
+        stmt = select(GiveawayReminder).where(
+            GiveawayReminder.user_id == user_id, GiveawayReminder.promotion_id == promotion_id
+        )
+        return list(self.session.scalars(stmt))
+
+    def reschedule(self, reminder: GiveawayReminder, scheduled_for: datetime) -> None:
+        reminder.scheduled_for = scheduled_for
+        self.session.flush()
+
+    def set_skipped(self, reminder: GiveawayReminder) -> None:
+        reminder.status = ReminderStatus.SKIPPED
+        self.session.flush()
+
     def due(self, now: datetime, limit: int = 100) -> list[GiveawayReminder]:
         stmt = (
             select(GiveawayReminder)

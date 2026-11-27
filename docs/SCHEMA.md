@@ -57,6 +57,12 @@ Check constraints: `promotions.discount_percent BETWEEN 0 AND 100`, `price_histo
 6. **Not enforced by the database:** "one reminder per offset" is enforced, but the SENT status
    transition is enforced by the repository's atomic `UPDATE ... WHERE status = 'PENDING'`.
 
+## Added in Phase 4
+
+- `promotions.end_date_exact` (boolean, migration `0002`): true only when the end date is the
+  store's real deadline. Approximate end dates (e.g. GamerPower's end-of-day values) never
+  produce reminders.
+
 ## Known limitations
 
 - Duplicate checks are check-then-insert backed by the unique constraints. That is safe for the

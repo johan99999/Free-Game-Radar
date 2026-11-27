@@ -115,6 +115,7 @@ def normalize_item(raw: Any, platform: Platform) -> NormalizedPromotion:
         # published_date is when GamerPower listed it, not when the promotion started.
         start_date=None,
         end_date=parse_end_date(raw.get("end_date")),
+        end_date_exact=False,  # end-of-day approximation (verified against Epic, 2026-11-20)
         original_price_minor=original,
         current_price_minor=0,
         currency="USD" if original is not None else None,  # "worth" is a USD market value

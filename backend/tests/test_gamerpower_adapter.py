@@ -97,6 +97,7 @@ def test_normalizes_real_item_with_end_date() -> None:
     promo = normalize_item(load(EPIC)[0], Platform.EPIC)
     assert promo.title == "Mark of the Deep"
     assert promo.end_date == datetime(2026, 11, 26, 23, 59, tzinfo=UTC)
+    assert promo.end_date_exact is False  # end-of-day approximation
     assert promo.original_price_minor == 1999
 
 

@@ -27,6 +27,9 @@ class NormalizedPromotion:
     source_url: str | None = None
     start_date: datetime | None = None
     end_date: datetime | None = None
+    # True only when the source gives the store's real deadline. Approximate end dates (for
+    # example end-of-day values from an aggregator) must not drive reminders.
+    end_date_exact: bool = False
     original_price_minor: int | None = None
     current_price_minor: int | None = None
     currency: str | None = None

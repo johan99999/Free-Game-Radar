@@ -19,6 +19,7 @@ class PromotionData:
     status: PromotionStatus
     start_date: datetime | None = None
     end_date: datetime | None = None
+    end_date_exact: bool = False
     original_price_minor: int | None = None
     current_price_minor: int | None = None
     currency: str | None = None
@@ -34,6 +35,9 @@ def make_dedupe_key(source: str, promotion_type: PromotionType, start_date: date
     return f"{source}|{promotion_type.value}|{start}"
 
 
+OPEN_STATUSES = (PromotionStatus.ACTIVE, PromotionStatus.UPCOMING)
+
+
 class PromotionRepository:
     def __init__(self, session: Session) -> None:
         self.session = session
@@ -41,14 +45,42 @@ class PromotionRepository:
     def get(self, promotion_id: int) -> Promotion | None:
         return self.session.get(Promotion, promotion_id)
 
+    def find(self, game_id: int, dedupe_key: str) -> Promotion | None:
+        stmt = select(Promotion).where(
+            Promotion.game_id == game_id, Promotion.dedupe_key == dedupe_key
+        )
+        return self.session.scalars(stmt).first()
+
+    def list_open(self) -> list[Promotion]:
+        """Promotions that are ACTIVE or UPCOMING."""
+        stmt = select(Promotion).where(Promotion.status.in_(OPEN_STATUSES)).order_by(Promotion.id)
+        return list(self.session.scalars(stmt))
+
+    def list_open_for_source(self, source: str, exclude_ids: set[int]) -> list[Promotion]:
+        stmt = select(Promotion).where(
+            Promotion.source == source, Promotion.status.in_(OPEN_STATUSES)
+        )
+        return [p for p in self.session.scalars(stmt) if p.id not in exclude_ids]
+
+    def list_due_for_expiry(self, now: datetime) -> list[Promotion]:
+        stmt = select(Promotion).where(
+            Promotion.status.in_(OPEN_STATUSES),
+            Promotion.end_date.is_not(None),
+            Promotion.end_date <= now,
+        )
+        return list(self.session.scalars(stmt))
+
+    def mark_expired(self, promotion: Promotion) -> None:
+        promotion.status = PromotionStatus.EXPIRED
+        self.session.flush()
+
     def upsert(
         self, game_id: int, data: PromotionData, now: datetime | None = None
     ) -> tuple[Promotion, bool]:
         """Insert or update one promotion. Returns (promotion, created)."""
         now = now or utcnow()
         key = make_dedupe_key(data.source, data.promotion_type, data.start_date)
-        stmt = select(Promotion).where(Promotion.game_id == game_id, Promotion.dedupe_key == key)
-        promo = self.session.scalars(stmt).first()
+        promo = self.find(game_id, key)
         created = promo is None
         if promo is None:
             promo = Promotion(
@@ -63,6 +95,7 @@ class PromotionRepository:
         promo.status = data.status
         promo.is_free = data.is_free
         promo.end_date = data.end_date
+        promo.end_date_exact = data.end_date_exact
         promo.original_price_minor = data.original_price_minor
         promo.current_price_minor = data.current_price_minor
         promo.currency = data.currency
@@ -101,7 +134,7 @@ class PromotionRepository:
         stmt = (
             update(Promotion)
             .where(
-                Promotion.status.in_([PromotionStatus.ACTIVE, PromotionStatus.UPCOMING]),
+                Promotion.status.in_(OPEN_STATUSES),
                 Promotion.end_date.is_not(None),
                 Promotion.end_date <= now,
             )

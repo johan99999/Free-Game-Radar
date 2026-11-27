@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, ForeignKey, Index, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKey, Index, String, UniqueConstraint, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.time import utcnow
@@ -66,6 +66,7 @@ class Promotion(Base):
     is_free: Mapped[bool]
     start_date: Mapped[datetime | None]
     end_date: Mapped[datetime | None]
+    end_date_exact: Mapped[bool] = mapped_column(default=False, server_default=false())
     original_price_minor: Mapped[int | None]
     current_price_minor: Mapped[int | None]
     currency: Mapped[str | None] = mapped_column(String(3))

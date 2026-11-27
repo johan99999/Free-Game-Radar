@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import ColumnElement, func, select
 from sqlalchemy.orm import Session
 
 from app.models import PriceHistory
@@ -64,3 +64,58 @@ class PriceHistoryRepository:
             .limit(1)
         )
         return self.session.scalars(stmt).first()
+
+    def _scope(self, game_id: int, currency: str, region: str) -> tuple[ColumnElement[bool], ...]:
+        return (
+            PriceHistory.game_id == game_id,
+            PriceHistory.currency == currency.upper(),
+            PriceHistory.region == region.upper(),
+        )
+
+    def latest(self, game_id: int, currency: str, region: str) -> PriceHistory | None:
+        stmt = (
+            select(PriceHistory)
+            .where(*self._scope(game_id, currency, region))
+            .order_by(PriceHistory.observed_at.desc(), PriceHistory.id.desc())
+            .limit(1)
+        )
+        return self.session.scalars(stmt).first()
+
+    def latest_before(
+        self, game_id: int, currency: str, region: str, moment: datetime
+    ) -> PriceHistory | None:
+        stmt = (
+            select(PriceHistory)
+            .where(*self._scope(game_id, currency, region), PriceHistory.observed_at < moment)
+            .order_by(PriceHistory.observed_at.desc(), PriceHistory.id.desc())
+            .limit(1)
+        )
+        return self.session.scalars(stmt).first()
+
+    def count(self, game_id: int, currency: str, region: str) -> int:
+        stmt = (
+            select(func.count())
+            .select_from(PriceHistory)
+            .where(*self._scope(game_id, currency, region))
+        )
+        return int(self.session.scalar(stmt) or 0)
+
+    def first_observed_at(self, game_id: int, currency: str, region: str) -> datetime | None:
+        stmt = select(func.min(PriceHistory.observed_at)).where(
+            *self._scope(game_id, currency, region)
+        )
+        return self.session.scalar(stmt)
+
+    def exists(
+        self, game_id: int, currency: str, region: str, source: str, observed_at: datetime
+    ) -> bool:
+        stmt = (
+            select(PriceHistory.id)
+            .where(
+                *self._scope(game_id, currency, region),
+                PriceHistory.source == source,
+                PriceHistory.observed_at == observed_at,
+            )
+            .limit(1)
+        )
+        return self.session.scalars(stmt).first() is not None

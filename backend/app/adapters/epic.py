@@ -150,6 +150,7 @@ def normalize_element(element: Any, country: str) -> list[NormalizedPromotion]:
                     source_url=FREE_GAMES_PAGE,
                     start_date=_parse_moment(offer.get("startDate"), "startDate"),
                     end_date=_parse_moment(offer.get("endDate"), "endDate"),
+                    end_date_exact=True,  # the store's own deadline
                     # Amounts are in the source's minor units (IDR reports decimals=2).
                     original_price_minor=original,
                     current_price_minor=0,
