@@ -30,7 +30,7 @@ def run_scan(adapter: PlatformAdapter, clock: Callable[[], datetime] = utcnow) -
     dropped = fetched.dropped
     errors = list(fetched.errors)
     for promo in fetched.items:
-        problems = validate_promotion(promo, adapter.allowed_hosts)
+        problems = validate_promotion(promo, adapter.allowed_hosts, adapter.allowed_image_hosts)
         if problems:
             dropped += 1
             errors.append(f"dropped {promo.platform_game_id}: {', '.join(problems)}")

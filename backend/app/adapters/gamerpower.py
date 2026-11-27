@@ -14,6 +14,7 @@ from typing import Any
 
 import httpx
 
+from app.adapters.errors import NormalizationError
 from app.adapters.http import FetchError, Throttle, get_json
 from app.adapters.models import AdapterFetch, NormalizedPromotion, SupportStatus
 from app.models.enums import Platform, PromotionStatus, PromotionType
@@ -38,10 +39,6 @@ _TITLE_SUFFIX = re.compile(r"\s*\([^()]*\)\s*(?:Key\s+)?Giveaway\s*$", re.IGNORE
 _FREE_WEEKEND = re.compile(r"free\s+weekend", re.IGNORECASE)
 _WORTH = re.compile(r"^\$\s*([\d,]+(?:\.\d{1,2})?)$")
 _STATUS = {"active": PromotionStatus.ACTIVE, "expired": PromotionStatus.EXPIRED}
-
-
-class NormalizationError(ValueError):
-    """One raw item could not be turned into a NormalizedPromotion."""
 
 
 def clean_title(raw_title: str) -> str:
@@ -130,6 +127,7 @@ class GamerPowerAdapter:
     source = SOURCE
     support_status = SupportStatus.PARTIAL
     allowed_hosts = frozenset({"www.gamerpower.com"})
+    allowed_image_hosts = frozenset({"www.gamerpower.com"})
 
     def __init__(
         self,

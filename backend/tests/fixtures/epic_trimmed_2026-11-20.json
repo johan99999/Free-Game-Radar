@@ -1,0 +1,381 @@
+{
+ "data": {
+  "Catalog": {
+   "searchStore": {
+    "elements": [
+     {
+      "title": "Firestone – Idle Clicker Online RPG",
+      "id": "0623017cf9f341efbe07557f46beb4e8",
+      "productSlug": null,
+      "urlSlug": "1185abfe7c554a1e8c528aba37bf3d0f",
+      "status": "ACTIVE",
+      "effectiveDate": "2023-04-25T09:30:00.000Z",
+      "price": {
+       "totalPrice": {
+        "discountPrice": 0,
+        "originalPrice": 0,
+        "voucherDiscount": 0,
+        "discount": 0,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        }
+       }
+      },
+      "promotions": {
+       "promotionalOffers": [],
+       "upcomingPromotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-11-26T16:00:00.000Z",
+           "endDate": "2026-12-03T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "title": "Bread and Fred",
+      "id": "f0a333114190492c84a9decd2bb43875",
+      "productSlug": null,
+      "urlSlug": "3435439bd89847608f5299fb297d1466",
+      "status": "ACTIVE",
+      "effectiveDate": "2023-05-23T17:00:00.000Z",
+      "price": {
+       "totalPrice": {
+        "discountPrice": 10399900,
+        "originalPrice": 10399900,
+        "voucherDiscount": 0,
+        "discount": 0,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        }
+       }
+      },
+      "promotions": {
+       "promotionalOffers": [],
+       "upcomingPromotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-12-10T16:00:00.000Z",
+           "endDate": "2027-01-07T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 40
+           }
+          },
+          {
+           "startDate": "2026-11-26T16:00:00.000Z",
+           "endDate": "2026-12-03T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 0
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "title": "Ghostrunner 2",
+      "id": "be5600439b434624802764f704755cde",
+      "productSlug": "ghostrunner-2",
+      "urlSlug": "ghostrunner-2",
+      "status": "ACTIVE",
+      "effectiveDate": "2023-10-26T15:00:00.000Z",
+      "price": {
+       "totalPrice": {
+        "discountPrice": 38099900,
+        "originalPrice": 38099900,
+        "voucherDiscount": 0,
+        "discount": 0,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        }
+       }
+      },
+      "promotions": {
+       "promotionalOffers": [],
+       "upcomingPromotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-12-10T17:00:00.000Z",
+           "endDate": "2027-01-07T23:59:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 20
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "title": "LISA: The Definitive Edition",
+      "id": "944b5b5d646d46bc92bc33edfe983d26",
+      "productSlug": "lisa-the-definitive-edition",
+      "urlSlug": "lisa-the-definitive-edition",
+      "status": "ACTIVE",
+      "effectiveDate": "2024-05-21T16:00:00.000Z",
+      "price": {
+       "totalPrice": {
+        "discountPrice": 18699900,
+        "originalPrice": 18699900,
+        "voucherDiscount": 0,
+        "discount": 0,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        }
+       }
+      },
+      "promotions": {
+       "promotionalOffers": [],
+       "upcomingPromotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-12-10T16:00:00.000Z",
+           "endDate": "2027-01-07T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 55
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "title": "Mark of the Deep",
+      "id": "1f9a12b06b4f437790b6913ad136a08c",
+      "namespace": "3d6441ab9d4246208bc97d7babf664b5",
+      "description": "Mark of the Deep is an epic pirate-themed adventure with a strong narrative and a thrilling mix of Metroidvania and Souls-Like elements. Embark on this journey, explore the mysteries of a cursed island and find your missing pirate crew!",
+      "effectiveDate": "2025-01-24T18:28:51.000Z",
+      "offerType": "BASE_GAME",
+      "expiryDate": null,
+      "viewableDate": "2024-10-04T13:51:33.000Z",
+      "status": "ACTIVE",
+      "isCodeRedemptionOnly": false,
+      "keyImages": [
+       {
+        "type": "OfferImageWide",
+        "url": "https://cdn1.epicgames.com/spt-assets/83a240506a884c10ad8fb99694e57a0d/mark-of-the-deep-w1ygr.png"
+       },
+       {
+        "type": "OfferImageTall",
+        "url": "https://cdn1.epicgames.com/spt-assets/83a240506a884c10ad8fb99694e57a0d/mark-of-the-deep-1lope.png"
+       },
+       {
+        "type": "Thumbnail",
+        "url": "https://cdn1.epicgames.com/spt-assets/83a240506a884c10ad8fb99694e57a0d/mark-of-the-deep-1lope.png"
+       },
+       {
+        "type": "heroCarouselVideo",
+        "url": "com.epicgames.video://2ad52fde-ffab-4e73-b850-1297762ac6ea?cover=https%3A%2F%2Fcdn1.epicgames.com%2Fspt-assets%2F83a240506a884c10ad8fb99694e57a0d%2Fmark-of-the-deep-video-1k6z8.jpg"
+       },
+       {
+        "type": "featuredMedia",
+        "url": "https://cdn1.epicgames.com/spt-assets/83a240506a884c10ad8fb99694e57a0d/mark-of-the-deep-1k2bg.png"
+       }
+      ],
+      "seller": {
+       "id": "o-4eqpjkvk6sweygtlkhzz5ce3pdq3hr",
+       "name": "Light Up Games"
+      },
+      "productSlug": null,
+      "urlSlug": "2fd257a6cd80405a833f9004ff07993a",
+      "url": null,
+      "items": [
+       {
+        "id": "c103019bafa5424c916ed61d0ca8f331",
+        "namespace": "3d6441ab9d4246208bc97d7babf664b5"
+       }
+      ],
+      "customAttributes": [
+       {
+        "key": "autoGeneratedPrice",
+        "value": "false"
+       },
+       {
+        "key": "isManuallySetViewableDate",
+        "value": "true"
+       }
+      ],
+      "categories": [
+       {
+        "path": "freegames"
+       },
+       {
+        "path": "games/edition/base"
+       },
+       {
+        "path": "games/edition"
+       },
+       {
+        "path": "games"
+       }
+      ],
+      "tags": [
+       {
+        "id": "1381"
+       },
+       {
+        "id": "21894"
+       }
+      ],
+      "catalogNs": {
+       "mappings": [
+        {
+         "pageSlug": "mark-of-the-deep-f7dc08",
+         "pageType": "productHome"
+        }
+       ]
+      },
+      "offerMappings": [
+       {
+        "pageSlug": "mark-of-the-deep-f7dc08",
+        "pageType": "productHome"
+       }
+      ],
+      "price": {
+       "totalPrice": {
+        "discountPrice": 0,
+        "originalPrice": 16599900,
+        "voucherDiscount": 0,
+        "discount": 16599900,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        },
+        "fmtPrice": {
+         "originalPrice": "IDR 165,999",
+         "discountPrice": "0",
+         "intermediatePrice": "0"
+        },
+        "dualPrice": null
+       },
+       "lineOffers": [
+        {
+         "appliedRules": [
+          {
+           "id": "98be12560c6f4280b62ccd6b69514a13",
+           "endDate": "2026-11-26T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "promotions": {
+       "promotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-11-19T16:00:00.000Z",
+           "endDate": "2026-11-26T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 0
+           }
+          }
+         ]
+        }
+       ],
+       "upcomingPromotionalOffers": []
+      }
+     },
+     {
+      "title": "Monument Valley",
+      "id": "f967cff9761c4198b4e972cfd71e40d7",
+      "productSlug": null,
+      "urlSlug": "monument-valley-02",
+      "status": "ACTIVE",
+      "effectiveDate": "2025-09-04T15:00:00.000Z",
+      "price": {
+       "totalPrice": {
+        "discountPrice": 7400000,
+        "originalPrice": 7400000,
+        "voucherDiscount": 0,
+        "discount": 0,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        }
+       }
+      },
+      "promotions": {
+       "promotionalOffers": [],
+       "upcomingPromotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-12-10T16:00:00.000Z",
+           "endDate": "2027-01-07T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 35
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "title": "TerraScape",
+      "id": "af6b823b8698465f9aedc3bddf2e8686",
+      "productSlug": null,
+      "urlSlug": "f229ed53ddba40788e0ab62978e9eaf9",
+      "status": "ACTIVE",
+      "effectiveDate": "2026-10-08T15:00:00.000Z",
+      "price": {
+       "totalPrice": {
+        "discountPrice": 11799900,
+        "originalPrice": 11799900,
+        "voucherDiscount": 0,
+        "discount": 0,
+        "currencyCode": "IDR",
+        "currencyInfo": {
+         "decimals": 2
+        }
+       }
+      },
+      "promotions": {
+       "promotionalOffers": [],
+       "upcomingPromotionalOffers": [
+        {
+         "promotionalOffers": [
+          {
+           "startDate": "2026-11-21T16:00:00.000Z",
+           "endDate": "2026-12-21T16:00:00.000Z",
+           "discountSetting": {
+            "discountType": "PERCENTAGE",
+            "discountPercentage": 70
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}

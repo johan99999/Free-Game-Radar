@@ -12,6 +12,7 @@ class PlatformAdapter(Protocol):
 
     source: str
     support_status: SupportStatus
-    allowed_hosts: frozenset[str]  # hosts a stored URL is allowed to point at
+    allowed_hosts: frozenset[str]  # hosts store/source links may point at
+    allowed_image_hosts: frozenset[str]  # hosts image links may point at (CDNs differ)
 
     def fetch_free_games(self) -> AdapterFetch: ...

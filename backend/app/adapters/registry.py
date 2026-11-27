@@ -1,3 +1,8 @@
+import httpx
+
+from app.adapters.base import PlatformAdapter
+from app.adapters.epic import EpicAdapter
+from app.adapters.gamerpower import GamerPowerAdapter
 from app.adapters.models import PlatformInfo, SupportStatus
 from app.models.enums import Platform, PromotionType
 
@@ -13,10 +18,12 @@ def describe_platforms() -> list[PlatformInfo]:
     return [
         PlatformInfo(
             Platform.EPIC,
-            "epic (adapter not written yet)",
-            SupportStatus.UNSUPPORTED,
+            "epic",
+            SupportStatus.PARTIAL,
             (PromotionType.FREE_TO_KEEP,),
-            "Planned first-party adapter; waiting for a real response to verify the format.",
+            "First-party public feed, undocumented; endpoint verified 2026-11-20. Exact start/end "
+            "times, regional IDR prices, images. Store links use the page slug from the feed and "
+            "fall back to the free-games page.",
         ),
         PlatformInfo(
             Platform.STEAM,
@@ -57,3 +64,8 @@ def describe_platforms() -> list[PlatformInfo]:
             f"Rockstar: {_NO_FIRST_PARTY} Not covered by GamerPower's platform list.",
         ),
     ]
+
+
+def build_adapters(client: httpx.Client, country: str = "ID") -> list[PlatformAdapter]:
+    """Every adapter the scheduler should run. Each one is independent."""
+    return [EpicAdapter(client, country=country), GamerPowerAdapter(client)]

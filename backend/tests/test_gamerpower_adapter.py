@@ -5,9 +5,9 @@ from pathlib import Path
 import httpx
 import pytest
 
+from app.adapters.errors import NormalizationError
 from app.adapters.gamerpower import (
     GamerPowerAdapter,
-    NormalizationError,
     clean_title,
     normalize_item,
     parse_end_date,

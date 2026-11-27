@@ -35,6 +35,13 @@ def test_rejects_bad_urls() -> None:
     assert validate_promotion(promo(image_url="https://evil.example/i.jpg"), HOSTS)
 
 
+def test_image_links_use_their_own_host_list() -> None:
+    cdn = frozenset({"cdn.example"})
+    good = promo(image_url="https://cdn.example/a.png")
+    assert validate_promotion(good, HOSTS, cdn) == []
+    assert validate_promotion(good, HOSTS)  # not allowed when no CDN list is given
+
+
 def test_rejects_bad_dates() -> None:
     assert validate_promotion(promo(end_date=datetime(2026, 1, 1)), HOSTS)  # naive
     assert validate_promotion(promo(start_date=NOW, end_date=NOW - timedelta(days=1)), HOSTS)
@@ -51,6 +58,7 @@ def test_rejects_bad_numbers_and_empty_fields() -> None:
 
 class FakeAdapter:
     allowed_hosts = HOSTS
+    allowed_image_hosts = HOSTS
     support_status = SupportStatus.PARTIAL
 
     def __init__(self, source: str, fetch: AdapterFetch | Exception) -> None:
