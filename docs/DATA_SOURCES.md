@@ -86,6 +86,28 @@ Nothing below is marked SUPPORTED: that needs a first-party source tested agains
     retries only timeouts/429/5xx with exponential backoff, and honours `Retry-After` (capped 60s).
 - **Last successful scan:** recorded per run in `platform_scan_logs` (wired up in Phase 5).
 
+## Steam price adapter (`adapters/steam_price.py`)
+
+- **Source:** `GET https://store.steampowered.com/api/appdetails?appids=<id>&cc=id&filters=price_overview`.
+  First-party, public, undocumented. No key. One request per app, throttled to 1.5 s apart.
+- **Verified with a real response (appid 1850570, on sale in Indonesia):** keyed by app id;
+  `success`, `data.price_overview` with `currency` (IDR), `initial` (price before discount),
+  `final` (current price), `discount_percent` (75), and formatted strings.
+- **Units:** amounts are hundredths of the currency (`final` 13499900 = "Rp 134 999"). This matches
+  Epic's IDR amounts, and a test checks it against the response's own formatted strings. (The
+  Phase 0 plan said Steam IDR had no decimals; that was wrong.)
+- **Verified:** an explicit `cc=id` returns the same IDR prices. An earlier request that
+  accidentally omitted `cc` also answered in IDR, so Steam had guessed the country from the
+  caller's IP; the adapter therefore always sends `cc`.
+- **Verified:** a free-to-play game (Dota 2, appid 570) returns `{"570":{"success":true,
+  "data":[]}}`: `data` is an empty list, reported as `no_price`.
+- **Unverified, handled defensively:** apps not sold in the region (`success: false` ->
+  `unavailable`),
+  batching several app ids per request (not used), the rate limit (about 200 per 5 minutes is
+  community folklore), and what Steam returns for currencies with different minor units.
+- **Not covered:** this gives the current price only. Steam has no price history; history comes
+  from our own observations (and optionally an external provider later).
+
 ## Reliability design (all adapters)
 
 - Timeout on every request (`HTTP_TIMEOUT_SECONDS`), bounded retries, throttle between calls.
@@ -99,4 +121,4 @@ Nothing below is marked SUPPORTED: that needs a first-party source tested agains
 1. Epic: URL pattern check by opening a real link; a raw `epic.json` fixture for the other elements.
 2. Whether GamerPower lists GOG/Ubisoft/EA items, and what they look like.
 3. GamerPower `end_date` timezone (compare against store deadlines once Epic data is in).
-4. Steam price endpoint and its rate limits (Phase 4).
+4. Steam price endpoint: an unavailable/region-locked app, batching several app ids, the rate limit, and currencies with other minor units.

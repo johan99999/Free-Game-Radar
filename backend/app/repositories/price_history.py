@@ -65,7 +65,9 @@ class PriceHistoryRepository:
         )
         return self.session.scalars(stmt).first()
 
-    def _scope(self, game_id: int, currency: str, region: str) -> tuple[ColumnElement[bool], ...]:
+    def _scope(
+        self, game_id: int, currency: str, region: str
+    ) -> tuple[ColumnElement[bool], ...]:
         return (
             PriceHistory.game_id == game_id,
             PriceHistory.currency == currency.upper(),
@@ -93,10 +95,8 @@ class PriceHistoryRepository:
         return self.session.scalars(stmt).first()
 
     def count(self, game_id: int, currency: str, region: str) -> int:
-        stmt = (
-            select(func.count())
-            .select_from(PriceHistory)
-            .where(*self._scope(game_id, currency, region))
+        stmt = select(func.count()).select_from(PriceHistory).where(
+            *self._scope(game_id, currency, region)
         )
         return int(self.session.scalar(stmt) or 0)
 

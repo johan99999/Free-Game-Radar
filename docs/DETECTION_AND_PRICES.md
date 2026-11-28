@@ -53,8 +53,8 @@ Uses the source's real end date, stored in UTC, shown in the user's timezone (de
 
 ## Price tracking (`services/price_tracker.py`)
 
-Input is a `PriceObservation` from any source (a Steam price adapter is NOT written yet; it needs
-a real response to verify, see below). Each `(game, currency, region)` has its own history;
+Input is a `PriceObservation` from any source. The Steam price adapter (`SteamPriceAdapter`)
+produces quotes that `observation_from_quote` converts for a known game. Each `(game, currency, region)` has its own history;
 prices are never compared across currencies or regions and nothing is converted.
 
 Events: DISCOUNT_STARTED, PRICE_DROPPED (further drop), PRICE_INCREASED, DISCOUNT_ENDED,
@@ -80,6 +80,5 @@ but raises no alerts.
 
 ## Not done yet
 
-- Steam price adapter (needs a verified real response, e.g. `appdetails` with `cc=id`).
 - Steam wishlist import and the scheduler that calls these services (Phase 5).
 - Notifications (Phase 6).

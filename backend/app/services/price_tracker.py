@@ -19,6 +19,7 @@ from typing import Protocol
 
 from sqlalchemy.orm import Session
 
+from app.adapters.steam_price import SteamPriceQuote
 from app.models import PriceHistory, WishlistItem
 from app.models.enums import AlertType
 from app.repositories.notifications import PriceAlertRepository
@@ -88,6 +89,20 @@ class PriceObservation:
         if self.original_price_minor is not None:
             return self.price_minor < self.original_price_minor
         return bool(self.discount_percent)
+
+
+def observation_from_quote(quote: SteamPriceQuote, game_id: int) -> PriceObservation:
+    """Turn an adapter quote into a tracker observation for a known game row."""
+    return PriceObservation(
+        game_id=game_id,
+        price_minor=quote.price_minor,
+        currency=quote.currency,
+        region=quote.region,
+        source="steam",
+        observed_at=quote.observed_at,
+        original_price_minor=quote.original_price_minor,
+        discount_percent=quote.discount_percent,
+    )
 
 
 @dataclass(frozen=True)
