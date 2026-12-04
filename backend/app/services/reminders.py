@@ -55,9 +55,7 @@ class ReminderService:
         self.reminders = ReminderRepository(session)
         self.promotions = PromotionRepository(session)
 
-    def sync_promotion(
-        self, user_id: int, promo: Promotion, now: datetime
-    ) -> ReminderSyncReport:
+    def sync_promotion(self, user_id: int, promo: Promotion, now: datetime) -> ReminderSyncReport:
         report = ReminderSyncReport()
         rows = self.reminders.list_for_promotion(user_id, promo.id)
         existing = {r.offset_minutes: r for r in rows}

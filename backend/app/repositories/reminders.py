@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any, cast
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 
@@ -60,6 +60,25 @@ class ReminderRepository:
             .limit(limit)
         )
         return list(self.session.scalars(stmt))
+
+    def count_pending(self) -> int:
+        stmt = (
+            select(func.count())
+            .select_from(GiveawayReminder)
+            .where(GiveawayReminder.status == ReminderStatus.PENDING)
+        )
+        return int(self.session.scalar(stmt) or 0)
+
+    def count_due(self, now: datetime) -> int:
+        stmt = (
+            select(func.count())
+            .select_from(GiveawayReminder)
+            .where(
+                GiveawayReminder.status == ReminderStatus.PENDING,
+                GiveawayReminder.scheduled_for <= now,
+            )
+        )
+        return int(self.session.scalar(stmt) or 0)
 
     def mark_sent(self, reminder_id: int, now: datetime) -> bool:
         """Atomic PENDING -> SENT. True only for the caller that wins, so a reminder can

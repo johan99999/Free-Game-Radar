@@ -46,9 +46,7 @@ def scan(
     status: ScanStatus = ScanStatus.SUCCESS,
     source: str = "epic",
 ) -> ScanResult:
-    return ScanResult(
-        source=source, status=status, started_at=NOW, finished_at=NOW, items=items
-    )
+    return ScanResult(source=source, status=status, started_at=NOW, finished_at=NOW, items=items)
 
 
 def run(session: Session, items, now: datetime = NOW, **kwargs):

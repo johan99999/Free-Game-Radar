@@ -31,6 +31,18 @@ class ScanLogRepository:
         log.error = error
         self.session.flush()
 
+    def sources(self) -> list[str]:
+        return sorted(set(self.session.scalars(select(PlatformScanLog.source))))
+
+    def latest(self, source: str) -> PlatformScanLog | None:
+        stmt = (
+            select(PlatformScanLog)
+            .where(PlatformScanLog.source == source)
+            .order_by(PlatformScanLog.started_at.desc(), PlatformScanLog.id.desc())
+            .limit(1)
+        )
+        return self.session.scalars(stmt).first()
+
     def latest_success(self, source: str) -> PlatformScanLog | None:
         stmt = (
             select(PlatformScanLog)

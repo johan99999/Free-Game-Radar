@@ -145,9 +145,7 @@ class GameDetectionService:
 
         # Anything whose end date has passed is expired, whatever the source says.
         already = {c.promotion_id for c in report.changes if c.kind == ChangeKind.EXPIRED}
-        for promo in self.promotions.list_due_for_expiry(now):
-            if promo.id not in already:
-                report.changes.append(self._expire(promo, "end date passed"))
+        report.changes.extend(self.expire_due_promotions(now, already))
 
         self.scan_logs.finish(
             log,
@@ -157,6 +155,17 @@ class GameDetectionService:
             error=result.error_text,
         )
         return report
+
+    def expire_due_promotions(
+        self, now: datetime, already: set[int] | None = None
+    ) -> list[PromotionChange]:
+        """Expire every open promotion whose end date has passed (also used by the scheduler)."""
+        skip = already or set()
+        return [
+            self._expire(promo, "end date passed")
+            for promo in self.promotions.list_due_for_expiry(now)
+            if promo.id not in skip
+        ]
 
     def _process_item(
         self, item: NormalizedPromotion, now: datetime, report: DetectionReport

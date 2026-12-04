@@ -6,7 +6,9 @@ from app.main import create_app
 
 
 def make_client(database_url: str = "sqlite://") -> TestClient:
-    settings = Settings(_env_file=None, app_env="test", database_url=database_url)
+    settings = Settings(
+        _env_file=None, app_env="test", database_url=database_url, scheduler_enabled=False
+    )
     return TestClient(create_app(settings))
 
 
@@ -19,6 +21,7 @@ def test_health_returns_ok() -> None:
     assert body["version"] == __version__
     assert body["environment"] == "test"
     assert body["database"] == "ok"
+    assert body["scheduler"] == "disabled"
     assert body["time_utc"].endswith(("Z", "+00:00"))
 
 

@@ -28,9 +28,18 @@ class Settings(BaseSettings):
     steam_region: str = Field(default="ID", min_length=2, max_length=2)
     steam_currency: str = Field(default="IDR", min_length=3, max_length=3)
 
-    giveaway_scan_interval_minutes: int = Field(default=30, gt=0)
-    price_scan_interval_minutes: int = Field(default=360, gt=0)
-    wishlist_sync_interval_minutes: int = Field(default=1440, gt=0)
+    # Minimums protect the sources: scanning more often than this is never useful here.
+    giveaway_scan_interval_minutes: int = Field(default=30, ge=5)
+    price_scan_interval_minutes: int = Field(default=360, ge=15)
+    wishlist_sync_interval_minutes: int = Field(default=1440, ge=60)
+    expire_check_interval_minutes: int = Field(default=5, ge=1)
+    reminder_prepare_interval_minutes: int = Field(default=5, ge=1)
+    notification_retry_interval_minutes: int = Field(default=5, ge=1)
+
+    scheduler_enabled: bool = True
+    scheduler_startup_delay_seconds: int = Field(default=10, ge=0)
+    job_max_attempts: int = Field(default=2, ge=1, le=5)
+    job_retry_backoff_seconds: float = Field(default=5.0, ge=0)
     # Comma-separated in the environment, e.g. "1440,360,60,30".
     reminder_offsets_minutes: Annotated[list[int], NoDecode] = [1440, 360, 60, 30]
 

@@ -39,6 +39,15 @@ class WishlistRepository:
         stmt = select(WishlistItem).where(WishlistItem.user_id == user_id).order_by(WishlistItem.id)
         return list(self.session.scalars(stmt))
 
+    def list_tracked(self, user_id: int) -> list[WishlistItem]:
+        """Items that carry a Steam app id (the ones whose prices we can fetch)."""
+        stmt = (
+            select(WishlistItem)
+            .where(WishlistItem.user_id == user_id, WishlistItem.steam_app_id.is_not(None))
+            .order_by(WishlistItem.id)
+        )
+        return list(self.session.scalars(stmt))
+
     def set_target_price(self, item: WishlistItem, target_price_minor: int | None) -> None:
         item.target_price_minor = target_price_minor
         self.session.flush()
