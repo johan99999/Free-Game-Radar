@@ -27,6 +27,7 @@ def load(name: str):
 STEAM = "gamerpower_steam_2026-11-20.json"
 EPIC = "gamerpower_epic_2026-11-20.json"
 NONE = "gamerpower_none_2026-11-20.json"
+GOG = "gamerpower_gog_2026-12-05.json"
 
 
 def make_adapter(handler, platforms=("steam", "gog", "ubisoft")) -> GamerPowerAdapter:
@@ -91,6 +92,32 @@ def test_normalizes_real_steam_item() -> None:
     assert (promo.currency, promo.discount_percent) == ("USD", 100)
     assert promo.source == "gamerpower"
     assert promo.store_url == "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway"
+
+
+def test_normalizes_real_gog_item() -> None:
+    """Verbatim live response, 2026-12-05: the first real GOG giveaway the code has seen."""
+    promo = normalize_item(load(GOG)[0], Platform.GOG)
+    assert promo.platform == Platform.GOG
+    assert promo.platform_game_id == "gamerpower-3866"
+    assert promo.title == "Overclocked: A History of Violence"
+    assert promo.promotion_type == PromotionType.FREE_TO_KEEP
+    assert promo.status == PromotionStatus.ACTIVE
+    assert promo.end_date == datetime(2026, 12, 5, 23, 59, tzinfo=UTC)
+    assert promo.end_date_exact is False
+    assert (promo.original_price_minor, promo.currency) == (1499, "USD")
+    assert promo.store_url == (
+        "https://www.gamerpower.com/open/overclocked-a-history-of-violence-gog-giveaway"
+    )
+
+
+def test_gog_platform_scan_over_the_real_response() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=load(GOG))
+
+    result = run_scan(make_adapter(handler, platforms=("gog",)))
+    assert result.status == ScanStatus.SUCCESS
+    assert [p.platform for p in result.items] == [Platform.GOG]
+    assert result.dropped == 0
 
 
 def test_normalizes_real_item_with_end_date() -> None:

@@ -9,7 +9,7 @@ Nothing below is marked SUPPORTED: that needs a first-party source tested agains
 |---|---|---|---|
 | Epic | Epic `freeGamesPromotions` (first-party, undocumented) | PARTIAL | Endpoint and key fields confirmed live on 2026-11-20 via the owner's summary; tests use a **reconstructed** fixture, not the raw file |
 | Steam | GamerPower | PARTIAL | Yes: 1 real giveaway parsed |
-| GOG | GamerPower | PARTIAL | Endpoint answered, but no giveaway existed to parse |
+| GOG | GamerPower | PARTIAL | Yes: a real giveaway was parsed on 2026-12-05 (verbatim fixture) |
 | Ubisoft | GamerPower | PARTIAL | Endpoint answered, but no giveaway existed to parse |
 | EA app | GamerPower (`origin`) | UNSUPPORTED | Platform name not confirmed |
 | Rockstar | none found | UNSUPPORTED | n/a |

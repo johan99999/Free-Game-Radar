@@ -38,8 +38,8 @@ def describe_platforms() -> list[PlatformInfo]:
             _GP,
             SupportStatus.PARTIAL,
             (PromotionType.FREE_TO_KEEP,),
-            "Third-party aggregator; endpoint answered 2026-11-20 but listed no giveaways, "
-            "so item parsing for GOG is untested against real data.",
+            "Third-party aggregator; a real GOG giveaway was parsed on 2026-12-05. "
+            "End times are approximate and links go through GamerPower.",
         ),
         PlatformInfo(
             Platform.UBISOFT,

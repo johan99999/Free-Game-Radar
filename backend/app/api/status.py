@@ -105,7 +105,9 @@ def _scheduler_view(request: Request) -> SchedulerView:
 
 @router.get("/status", response_model=StatusResponse)
 def status(
-    request: Request, response: Response, session: Annotated[Session, Depends(get_session)]
+    request: Request,
+    response: Response,
+    session: Annotated[Session, Depends(get_session)],
 ) -> StatusResponse:
     """Scheduler and data status. Job counters are in memory (they reset on restart); the scan
     times and promotion/reminder counts come from the database and survive restarts."""
